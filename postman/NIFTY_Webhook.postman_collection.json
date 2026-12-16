@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "NIFTY Trading Webhook",
+    "description": "Postman requests for the NIFTY CE/PE webhook. Set base_url and webhook_secret variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"base_url","value":"http://127.0.0.1:8000"},
+    {"key":"webhook_secret","value":"CHANGE_THIS_LONG_RANDOM_SECRET"}
+  ],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{base_url}}/health"}},
+    {"name":"BUY NIFTY CE","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"alert_id\": \"postman-buy-ce-001\",\n  \"secret\": \"{{webhook_secret}}\",\n  \"symbol\": \"NIFTY\",\n  \"signal\": 1,\n  \"option_type\": \"CE\"\n}"},"url":"{{base_url}}/webhook"}},
+    {"name":"BUY NIFTY PE","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"alert_id\": \"postman-buy-pe-001\",\n  \"secret\": \"{{webhook_secret}}\",\n  \"symbol\": \"NIFTY\",\n  \"signal\": 1,\n  \"option_type\": \"PE\"\n}"},"url":"{{base_url}}/webhook"}},
+    {"name":"STOP HIT","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"alert_id\": \"postman-stop-001\",\n  \"secret\": \"{{webhook_secret}}\",\n  \"symbol\": \"NIFTY\",\n  \"signal\": \"STOP_HIT\"\n}"},"url":"{{base_url}}/webhook"}},
+    {"name":"Current state","request":{"method":"GET","header":[{"key":"X-Webhook-Secret","value":"{{webhook_secret}}"}],"url":"{{base_url}}/state"}},
+    {"name":"Recent alerts","request":{"method":"GET","header":[{"key":"X-Webhook-Secret","value":"{{webhook_secret}}"}],"url":"{{base_url}}/alerts"}}
+  ]
+}

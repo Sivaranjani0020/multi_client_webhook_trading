@@ -1,0 +1,20 @@
+[Unit]
+Description=Aetram NIFTY Multi-Client Webhook Trading Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/multi_client_webhook_trading
+EnvironmentFile=/opt/multi_client_webhook_trading/.env
+ExecStart=/opt/multi_client_webhook_trading/.venv/bin/python /opt/multi_client_webhook_trading/main.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/multi_client_webhook_trading/instance /opt/multi_client_webhook_trading/data /opt/multi_client_webhook_trading/logs
+
+[Install]
+WantedBy=multi-user.target
